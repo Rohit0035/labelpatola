@@ -22,9 +22,9 @@ const WishlistProductCard = ({
   /* ------------------ Unique Colors ------------------ */
   const uniqueColors = product?.product_variations
     ? Array.from(
-        new Set(product?.product_variations?.map(v => v.color.id))
+        new Set(product?.product_variations?.map(v => v.color?.id))
       ).map(id =>
-        product?.product_variations?.find(v => v.color.id === id).color
+        product?.product_variations?.find(v => v.color?.id === id).color
       )
     : [];
 
@@ -38,7 +38,7 @@ const WishlistProductCard = ({
   /* ------------------ Available Sizes ------------------ */
   const availableSizesForSelectedColor = product?.product_variations
     ? product.product_variations
-        .filter(v => selectedColor && v.color.id === selectedColor.id)
+        .filter(v => selectedColor && v.color?.id === selectedColor.id)
         .map(v => v.size)
     : [];
 
@@ -47,8 +47,8 @@ const WishlistProductCard = ({
     if (selectedColor && selectedSize) {
       const variation = product.product_variations.find(
         v =>
-          v.color.id === selectedColor.id &&
-          v.size.id === selectedSize.id
+          v.color?.id === selectedColor.id &&
+          v.size?.id === selectedSize.id
       );
       setSelectedVariation(variation);
 

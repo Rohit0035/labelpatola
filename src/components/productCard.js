@@ -44,9 +44,9 @@ const ProductCard = ({ product }) => {
   /* ------------------ Unique Colors ------------------ */
   const uniqueColors = product?.product_variations
     ? Array.from(
-      new Set(product.product_variations.map(v => v.color.id))
+      new Set(product.product_variations.map(v => v.color?.id))
     ).map(id =>
-      product.product_variations.find(v => v.color.id === id).color
+      product.product_variations.find(v => v.color?.id === id).color
     )
     : [];
 
@@ -60,7 +60,7 @@ const ProductCard = ({ product }) => {
   /* ------------------ Available Sizes ------------------ */
   const availableSizesForSelectedColor = product?.product_variations
     ? product.product_variations.filter(
-      v => selectedColor && v.color.id === selectedColor.id
+      v => selectedColor && v.color?.id === selectedColor.id
     )
     : [];
 
@@ -69,8 +69,8 @@ const ProductCard = ({ product }) => {
     if (selectedColor && selectedSize) {
       const variation = product.product_variations.find(
         v =>
-          v.color.id === selectedColor.id &&
-          v.size.id === selectedSize.id
+          v.color?.id === selectedColor.id &&
+          v.size?.id === selectedSize.id
       );
 
       setSelectedVariation(variation);
@@ -218,10 +218,10 @@ const ProductCard = ({ product }) => {
                       width: 10,
                       height: 10,
                       borderRadius: "50%",
-                      backgroundColor: uniqueColors[0].code
+                      backgroundColor: uniqueColors[0]?.code
                     }}
                   />
-                  <small>{uniqueColors[0].name}</small>
+                  <small>{uniqueColors[0]?.name || "N/A"}</small>
                 </div>
               ) : (
                 <select
@@ -253,7 +253,7 @@ const ProductCard = ({ product }) => {
                 disabled={!selectedColor}
                 onChange={e => {
                   const size = availableSizesForSelectedColor.find(
-                    v => v.size.id === parseInt(e.target.value)
+                    v => v.size?.id === parseInt(e.target.value)
                   )?.size;
                   setSelectedSize(size);
                 }}
@@ -261,8 +261,8 @@ const ProductCard = ({ product }) => {
                 <option value="">Size</option>
                 {availableSizesForSelectedColor.map(v => (
                   <option
-                    key={v.size.id}
-                    value={v.size.id}
+                    key={v.size?.id}
+                    value={v.size?.id}
                     disabled={v.stock_quantity <= 0}
                   >
                     {v.size.code}

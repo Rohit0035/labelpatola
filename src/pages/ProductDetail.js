@@ -154,8 +154,8 @@ const ProductDetail = () => {
         if (selectedColor && selectedSize && product?.product_variations) {
             const foundVariation = product.product_variations.find(
                 (variation) =>
-                    variation.color.id === selectedColor.id &&
-                    variation.size.id === selectedSize.id
+                    variation.color?.id === selectedColor?.id &&
+                    variation.size?.id === selectedSize?.id
             );
             setSelectedVariation(foundVariation);
             if (foundVariation) {
@@ -170,7 +170,7 @@ const ProductDetail = () => {
         else if (selectedColor && !selectedSize && product?.product_variations) {
             // If only color is selected, try to find a variation with that color and any size
             const foundVariation = product.product_variations.find(
-                (variation) => variation.color.id === selectedColor.id
+                (variation) => variation.color?.id === selectedColor?.id
             );
             setSelectedVariation(foundVariation);
             if (foundVariation) {
@@ -189,7 +189,7 @@ const ProductDetail = () => {
         setSelectedColor(color);
 
         const firstAvailableSize = product.product_variations.find(
-            (v) => v.color.id === color.id && isInStock(v)
+            (v) => v.color?.id === color?.id && isInStock(v)
         )?.size;
 
         setSelectedSize(firstAvailableSize || null);
@@ -202,14 +202,14 @@ const ProductDetail = () => {
 
     // Get unique colors for display
     const uniqueColors = product?.product_variations
-        ? Array.from(new Set(product.product_variations.map(v => v.color.id)))
-            .map(id => product.product_variations.find(v => v.color.id === id).color)
+        ? Array.from(new Set(product.product_variations.map(v => v.color?.id)))
+            .map(id => product.product_variations.find(v => v.color?.id === id).color)
         : [];
 
     // Get available sizes based on selected color
     const availableSizesForSelectedColor = product?.product_variations
         ? product.product_variations.filter(
-            (variation) => selectedColor && variation.color.id === selectedColor.id
+            (variation) => selectedColor && variation.color?.id === selectedColor?.id
         ).map(v => v.size)
         : [];
 
@@ -400,26 +400,26 @@ const ProductDetail = () => {
                                                     <div className="product-color-list d-flex align-items-center gap-3">
                                                         {uniqueColors.map((color) => {
                                                             const colorInStock = product.product_variations.some(
-                                                                (v) => v.color.id === color.id && isInStock(v)
+                                                                (v) => v.color?.id === color?.id && isInStock(v)
                                                             );
 
                                                             return (
-                                                                <div className="product-color-list-item" key={color.id}>
+                                                                <div className="product-color-list-item" key={color?.id}>
                                                                     <input
                                                                         type="radio"
                                                                         className="btn-check"
                                                                         name="options-color"
-                                                                        id={`color-option${color.id}`}
-                                                                        checked={selectedColor?.id === color.id}
+                                                                        id={`color-option${color?.id}`}
+                                                                        checked={selectedColor?.id === color?.id}
                                                                         disabled={!colorInStock}
                                                                         onChange={() => handleColorSelection(color)}
                                                                     />
 
                                                                     <label
                                                                         className="btn btn-product-color"
-                                                                        htmlFor={`color-option${color.id}`}
+                                                                        htmlFor={`color-option${color?.id}`}
                                                                         style={{
-                                                                            backgroundColor: color.code,
+                                                                            backgroundColor: color?.code,
                                                                             opacity: colorInStock ? 1 : 0.3,
                                                                             cursor: colorInStock ? "pointer" : "not-allowed",
                                                                         }}
@@ -445,19 +445,19 @@ const ProductDetail = () => {
                                                         {availableSizesForSelectedColor.map((size) => {
                                                             const sizeInStock = product.product_variations.some(
                                                                 (v) =>
-                                                                    v.size.id === size.id &&
-                                                                    v.color.id === selectedColor?.id &&
+                                                                    v.size?.id === size?.id &&
+                                                                    v.color?.id === selectedColor?.id &&
                                                                     isInStock(v)
                                                             );
 
                                                             return (
-                                                                <div className="product-size-list-item" key={size.id}>
+                                                                <div className="product-size-list-item" key={size?.id}>
                                                                     <input
                                                                         type="radio"
                                                                         className="btn-check"
                                                                         name="options-size"
-                                                                        id={`size-option${size.id}`}
-                                                                        checked={selectedSize?.id === size.id}
+                                                                        id={`size-option${size?.id}`}
+                                                                        checked={selectedSize?.id === size?.id}
                                                                         disabled={!sizeInStock}
                                                                         onChange={() => handleSizeSelection(size)}
                                                                     />
@@ -469,7 +469,7 @@ const ProductDetail = () => {
                                                                             opacity: sizeInStock ? 1 : 0.35,
                                                                             cursor: sizeInStock ? "pointer" : "not-allowed",
                                                                         }}
-                                                                        htmlFor={`size-option${size.id}`}
+                                                                        htmlFor={`size-option${size?.id}`}
                                                                     >
                                                                         {size.code}
                                                                     </label>

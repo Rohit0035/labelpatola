@@ -43,8 +43,8 @@ const ProductCard = ({ product }) => {
     if (selectedColor && selectedSize && product?.product_variations) {
       const foundVariation = product.product_variations.find(
         (variation) =>
-          variation.color.id === selectedColor.id &&
-          variation.size.id === selectedSize.id
+          variation.color?.id === selectedColor.id &&
+          variation.size?.id === selectedSize.id
       );
       setSelectedVariation(foundVariation);
 
@@ -53,7 +53,7 @@ const ProductCard = ({ product }) => {
       }
     } else if (selectedColor && product?.product_variations) {
       const foundVariation = product.product_variations.find(
-        (variation) => variation.color.id === selectedColor.id
+        (variation) => variation.color?.id === selectedColor.id
       );
       setSelectedVariation(foundVariation);
 
@@ -65,15 +65,15 @@ const ProductCard = ({ product }) => {
 
   // Get unique colors from product variations
   const uniqueColors = product?.product_variations
-    ? Array.from(new Set(product.product_variations.map((v) => v.color.id))).map(
-        (id) => product.product_variations.find((v) => v.color.id === id).color
+    ? Array.from(new Set(product.product_variations.map((v) => v.color?.id))).map(
+        (id) => product.product_variations.find((v) => v.color?.id === id).color
       )
     : [];
 
   // Get available sizes based on the selected color
   const availableSizesForSelectedColor = product?.product_variations
     ? product.product_variations
-        .filter((variation) => selectedColor && variation.color.id === selectedColor.id)
+        .filter((variation) => selectedColor && variation.color?.id === selectedColor.id)
         .map((v) => v.size)
     : [];
 
